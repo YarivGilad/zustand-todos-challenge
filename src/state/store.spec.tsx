@@ -126,4 +126,41 @@ describe('Store: remove', () => {
   });
 });
 
+describe('Store: removeCompleted', () => {
+  it('removes all completed todos; leaves active todos intact', () => {
+    useStore.setState({
+      todos: [
+        { id: 'a', title: 'A', completed: true, show: true },
+        { id: 'b', title: 'B', completed: false, show: true },
+        { id: 'c', title: 'C', completed: true, show: true },
+      ],
+      currentFilter: 'All',
+    });
+
+    const { removeCompleted } = useStore.getState();
+    removeCompleted();
+
+    const { todos } = useStore.getState();
+    expect(todos).toHaveLength(1);
+    expect(todos[0]).toMatchObject({ id: 'b', completed: false });
+  });
+
+  it('is a no-op when there are no completed todos', () => {
+    useStore.setState({
+      todos: [
+        { id: 'x', title: 'X', completed: false, show: true },
+        { id: 'y', title: 'Y', completed: false, show: true },
+      ],
+      currentFilter: 'All',
+    });
+
+    const { removeCompleted } = useStore.getState();
+    removeCompleted();
+
+    const { todos } = useStore.getState();
+    expect(todos).toHaveLength(2);
+    expect(todos.every(t => t.completed === false)).toBe(true);
+  });
+});
+
 

@@ -22,9 +22,9 @@
 3. [x] remove
    - [x] a) Removes only the todo with matching `id`.
    - [x] b) Edge: when `id` not found, no removal occurs (surface current `splice(-1)` bug, then fix).
-4. [ ] removeCompleted
-   - [ ] a) Removes all todos where `completed=true`; leaves active todos intact.
-   - [ ] b) No-op when none are completed.
+4. [x] removeCompleted
+   - [x] a) Removes all todos where `completed=true`; leaves active todos intact.
+   - [x] b) No-op when none are completed.
 5. [ ] activeCounter
    - [ ] a) Returns count of todos where `completed=false`.
    - [ ] b) Works for empty, mixed, and all-completed lists.
