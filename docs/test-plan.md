@@ -12,10 +12,10 @@
 - **Determinism**: Mock `crypto.randomUUID` (and fallback) when asserting IDs.
 
 ### Store tests (`src/state/store.ts`)
-1. [ ] addTodo
-   - [ ] a) Adds a new todo with provided title, `completed=false`, `show=true`.
-   - [ ] b) Generates an ID (mock RNG) and appends to end of list.
-   - [ ] c) Edge: prevents empty/whitespace-only titles or trims input (based on decided policy).
+1. [x] addTodo
+   - [x] a) Adds a new todo with provided title, `completed=false`, `show=true`.
+   - [x] b) Generates an ID (mock RNG) and appends to end of list.
+   - [x] c) Edge: prevents empty/whitespace-only titles or trims input (based on decided policy).
 2. [ ] toggle
    - [ ] a) Flips `completed` only for the matching `id`; others unchanged.
    - [ ] b) Toggling twice returns to original state.

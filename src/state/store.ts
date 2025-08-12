@@ -36,10 +36,12 @@ export const useStore = create<TodosStore>()(
       todos: [],
       currentFilter: "All",
       addTodo: (title: string) => {
+        const normalizedTitle = title.trim();
+        if (!normalizedTitle) return;
         set((state) => {
           state.todos.push({
             id: generateId(),
-            title: title,
+            title: normalizedTitle,
             completed: false,
             show: true
           });

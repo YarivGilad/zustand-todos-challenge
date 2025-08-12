@@ -50,6 +50,18 @@ describe('Store: addTodo', () => {
     const last = todos[todos.length - 1];
     expect(last.title).toBe('Second task');
   });
+
+  it('trims title and prevents adding empty/whitespace-only titles', () => {
+    const { addTodo } = useStore.getState();
+
+    addTodo('   ');
+    expect(useStore.getState().todos).toHaveLength(0);
+
+    addTodo('   padded title   ');
+    const { todos } = useStore.getState();
+    expect(todos).toHaveLength(1);
+    expect(todos[0].title).toBe('padded title');
+  });
 });
 
 
