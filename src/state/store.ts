@@ -57,7 +57,9 @@ export const useStore = create<TodosStore>()(
       remove: (id: string) => {
         set((state) => {
           const index = state.todos.findIndex((todo: ITodo) => todo.id === id);
-          state.todos.splice(index, 1);
+          if (index >= 0) {
+            state.todos.splice(index, 1);
+          }
         },false,'remove');
       },
       removeCompleted: () => {

@@ -96,4 +96,34 @@ describe('Store: toggle', () => {
   });
 });
 
+describe('Store: remove', () => {
+  beforeEach(() => {
+    useStore.setState({
+      todos: [
+        { id: 't1', title: 'Task 1', completed: false, show: true },
+        { id: 't2', title: 'Task 2', completed: true, show: true },
+      ],
+      currentFilter: 'All',
+    });
+  });
+
+  it('removes only the todo with matching id', () => {
+    const { remove } = useStore.getState();
+    remove('t1');
+
+    const { todos } = useStore.getState();
+    expect(todos).toHaveLength(1);
+    expect(todos[0].id).toBe('t2');
+  });
+
+  it('when id not found, does not remove any todo (no-op)', () => {
+    const { remove } = useStore.getState();
+    remove('missing');
+
+    const { todos } = useStore.getState();
+    expect(todos).toHaveLength(2);
+    expect(todos.map(t => t.id)).toEqual(['t1', 't2']);
+  });
+});
+
 

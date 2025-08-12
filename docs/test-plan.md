@@ -19,9 +19,9 @@
 2. [x] toggle
    - [x] a) Flips `completed` only for the matching `id`; others unchanged.
    - [x] b) Toggling twice returns to original state.
-3. [ ] remove
-   - [ ] a) Removes only the todo with matching `id`.
-   - [ ] b) Edge: when `id` not found, no removal occurs (surface current `splice(-1)` bug, then fix).
+3. [x] remove
+   - [x] a) Removes only the todo with matching `id`.
+   - [x] b) Edge: when `id` not found, no removal occurs (surface current `splice(-1)` bug, then fix).
 4. [ ] removeCompleted
    - [ ] a) Removes all todos where `completed=true`; leaves active todos intact.
    - [ ] b) No-op when none are completed.
