@@ -25,20 +25,20 @@
 4. [x] removeCompleted
    - [x] a) Removes all todos where `completed=true`; leaves active todos intact.
    - [x] b) No-op when none are completed.
-5. [ ] activeCounter
-   - [ ] a) Returns count of todos where `completed=false`.
-   - [ ] b) Works for empty, mixed, and all-completed lists.
-6. [ ] hasCompleted
-   - [ ] a) Returns true iff at least one todo is completed.
-7. [ ] filterTodos
-   - [ ] a) Sets `currentFilter` to selected filter.
-   - [ ] b) All → all `show=true`.
-   - [ ] c) Active → only `completed=false` show.
-   - [ ] d) Completed → only `completed=true` show.
-   - [ ] e) Switching filters updates `show` consistently.
-   - [ ] f) Edge: invalid filter value handling (ignore vs default to All) is consistent.
-8. [ ] immutability/shape
-   - [ ] a) State shape remains consistent after actions; no undefined fields introduced.
+5. [x] activeCounter
+   - [x] a) Returns count of todos where `completed=false`.
+   - [x] b) Works for empty, mixed, and all-completed lists.
+6. [x] hasCompleted
+   - [x] a) Returns true iff at least one todo is completed.
+7. [x] filterTodos
+   - [x] a) Sets `currentFilter` to selected filter.
+   - [x] b) All → all `show=true`.
+   - [x] c) Active → only `completed=false` show.
+   - [x] d) Completed → only `completed=true` show.
+   - [x] e) Switching filters updates `show` consistently.
+   - [x] f) Edge: invalid filter value handling (ignore vs default to All) is consistent.
+8. [x] immutability/shape
+   - [x] a) State shape remains consistent after actions; no undefined fields introduced.
 
 ### Component tests
 1. [ ] EntryForm (`src/view/entry-form/entry-form.view.tsx`)

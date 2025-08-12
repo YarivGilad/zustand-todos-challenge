@@ -163,4 +163,160 @@ describe('Store: removeCompleted', () => {
   });
 });
 
+describe('Store: activeCounter', () => {
+  it('returns count of todos where completed=false (mixed list)', () => {
+    useStore.setState({
+      todos: [
+        { id: 'a', title: 'A', completed: false, show: true },
+        { id: 'b', title: 'B', completed: true, show: true },
+        { id: 'c', title: 'C', completed: false, show: true },
+      ],
+      currentFilter: 'All',
+    });
+
+    const { activeCounter } = useStore.getState();
+    expect(activeCounter()).toBe(2);
+  });
+
+  it('works for empty and all-completed lists', () => {
+    useStore.setState({ todos: [], currentFilter: 'All' });
+    expect(useStore.getState().activeCounter()).toBe(0);
+
+    useStore.setState({
+      todos: [
+        { id: 'x', title: 'X', completed: true, show: true },
+        { id: 'y', title: 'Y', completed: true, show: true },
+      ],
+      currentFilter: 'All',
+    });
+    expect(useStore.getState().activeCounter()).toBe(0);
+  });
+});
+
+describe('Store: hasCompleted', () => {
+  it('returns false when no todos are completed', () => {
+    useStore.setState({
+      todos: [
+        { id: 'a', title: 'A', completed: false, show: true },
+        { id: 'b', title: 'B', completed: false, show: true },
+      ],
+      currentFilter: 'All',
+    });
+    expect(useStore.getState().hasCompleted()).toBe(false);
+  });
+
+  it('returns true when at least one todo is completed', () => {
+    useStore.setState({
+      todos: [
+        { id: 'a', title: 'A', completed: false, show: true },
+        { id: 'b', title: 'B', completed: true, show: true },
+      ],
+      currentFilter: 'All',
+    });
+    expect(useStore.getState().hasCompleted()).toBe(true);
+  });
+});
+
+describe('Store: filterTodos', () => {
+  beforeEach(() => {
+    useStore.setState({
+      todos: [
+        { id: 'a', title: 'A', completed: false, show: true },
+        { id: 'b', title: 'B', completed: true, show: true },
+      ],
+      currentFilter: 'All',
+    });
+  });
+
+  it('sets currentFilter to selected filter', () => {
+    const { filterTodos } = useStore.getState();
+    filterTodos('Active');
+    expect(useStore.getState().currentFilter).toBe('Active');
+  });
+
+  it('All → all show=true', () => {
+    const { filterTodos } = useStore.getState();
+    filterTodos('All');
+    expect(useStore.getState().todos.every(t => t.show === true)).toBe(true);
+  });
+
+  it('Active → only completed=false show=true', () => {
+    const { filterTodos } = useStore.getState();
+    filterTodos('Active');
+    const todos = useStore.getState().todos;
+    expect(todos.find(t => t.id === 'a')?.show).toBe(true);
+    expect(todos.find(t => t.id === 'b')?.show).toBe(false);
+  });
+
+  it('Completed → only completed=true show=true', () => {
+    const { filterTodos } = useStore.getState();
+    filterTodos('Completed');
+    const todos = useStore.getState().todos;
+    expect(todos.find(t => t.id === 'a')?.show).toBe(false);
+    expect(todos.find(t => t.id === 'b')?.show).toBe(true);
+  });
+
+  it('switching filters updates show consistently', () => {
+    const { filterTodos } = useStore.getState();
+    filterTodos('Active');
+    let todos = useStore.getState().todos;
+    expect(todos.find(t => t.id === 'a')?.show).toBe(true);
+    expect(todos.find(t => t.id === 'b')?.show).toBe(false);
+
+    filterTodos('Completed');
+    todos = useStore.getState().todos;
+    expect(todos.find(t => t.id === 'a')?.show).toBe(false);
+    expect(todos.find(t => t.id === 'b')?.show).toBe(true);
+  });
+
+  it('invalid filter value: sets currentFilter, leaves show flags unchanged', () => {
+    // First change to a known state
+    const { filterTodos } = useStore.getState();
+    filterTodos('All');
+    const before = useStore.getState().todos.map(t => ({ id: t.id, show: t.show }));
+
+    // @ts-expect-error: intentionally passing invalid value to assert behavior
+    filterTodos('Invalid');
+    const after = useStore.getState().todos.map(t => ({ id: t.id, show: t.show }));
+
+    expect(useStore.getState().currentFilter).toBe('Invalid' as unknown as string);
+    expect(after).toEqual(before);
+  });
+});
+
+describe('Store: immutability/shape', () => {
+  it('maintains state shape and defined fields after actions', () => {
+    // Start empty
+    useStore.setState({ todos: [], currentFilter: 'All' });
+
+    // Add and toggle
+    const { addTodo, toggle, filterTodos, removeCompleted } = useStore.getState();
+    addTodo('Alpha');
+    const id = useStore.getState().todos[0].id;
+    toggle(id);
+    filterTodos('Active');
+    filterTodos('Completed');
+    removeCompleted(); // may remove if completed
+
+    // Validate store keys
+    const state = useStore.getState() as any;
+    const expectedFunctionKeys = ['addTodo','toggle','remove','removeCompleted','activeCounter','hasCompleted','filterTodos'];
+    expectedFunctionKeys.forEach(k => {
+      expect(typeof state[k]).toBe('function');
+    });
+    expect(typeof state.currentFilter).toBe('string');
+    expect(Array.isArray(state.todos)).toBe(true);
+
+    // Validate each todo shape
+    state.todos.forEach((t: any) => {
+      expect(typeof t.id).toBe('string');
+      expect(typeof t.title).toBe('string');
+      expect(typeof t.completed).toBe('boolean');
+      expect(typeof t.show).toBe('boolean');
+      const keys = Object.keys(t).sort();
+      expect(keys).toEqual(['completed','id','show','title'].sort());
+    });
+  });
+});
+
 
