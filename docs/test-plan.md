@@ -41,12 +41,12 @@
    - [x] a) State shape remains consistent after actions; no undefined fields introduced.
 
 ### Component tests
-1. [ ] EntryForm (`src/view/entry-form/entry-form.view.tsx`)
-   - [ ] a) Renders input and disabled "add" button by default.
-   - [ ] b) Typing non-empty text enables button; clearing text disables.
-   - [ ] c) Submitting calls `addTodo` with current input value, clears input, and disables button again.
-   - [ ] d) Pressing Enter submits.
-   - [ ] e) Edge: prevents adding empty/whitespace-only titles (if policy adopted).
+1. [x] EntryForm (`src/view/entry-form/entry-form.view.tsx`)
+   - [x] a) Renders input and disabled "add" button by default.
+   - [x] b) Typing non-empty text enables button; clearing text disables.
+   - [x] c) Submitting calls `addTodo` with current input value, clears input, and disables button again.
+   - [x] d) Pressing Enter submits.
+   - [x] e) Edge: prevents adding empty/whitespace-only titles (if policy adopted).
 
 2. [ ] TodoItem (`src/view/todo-item/todo-item.view.tsx`)
    - [ ] a) Renders title and correct icon based on `completed`.
