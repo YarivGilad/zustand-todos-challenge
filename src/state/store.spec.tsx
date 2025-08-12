@@ -64,4 +64,36 @@ describe('Store: addTodo', () => {
   });
 });
 
+describe('Store: toggle', () => {
+  beforeEach(() => {
+    useStore.setState({
+      todos: [
+        { id: 't1', title: 'Task 1', completed: false, show: true },
+        { id: 't2', title: 'Task 2', completed: false, show: true },
+      ],
+      currentFilter: 'All',
+    });
+  });
+
+  it('flips completed only for the matching id; others unchanged', () => {
+    const { toggle } = useStore.getState();
+    toggle('t2');
+
+    const { todos } = useStore.getState();
+    const t1 = todos.find(t => t.id === 't1');
+    const t2 = todos.find(t => t.id === 't2');
+    expect(t1?.completed).toBe(false);
+    expect(t2?.completed).toBe(true);
+  });
+
+  it('toggling twice returns to original state', () => {
+    const { toggle } = useStore.getState();
+    toggle('t1');
+    toggle('t1');
+
+    const t1 = useStore.getState().todos.find(t => t.id === 't1');
+    expect(t1?.completed).toBe(false);
+  });
+});
+
 
