@@ -54,12 +54,12 @@
    - [x] c) Remove icon is visible only on hover; clicking it calls `remove(id)`.
    - [x] d) Title style reflects `completed` state.
 
-3. [ ] Footer (`src/view/footer/footer.view.tsx`)
-   - [ ] a) Not rendered when there are no todos (as controlled by `App`).
-   - [ ] b) Shows "X items left" equal to `activeCounter()`.
-   - [ ] c) Renders filter buttons (All, Active, Completed); selected button style matches `currentFilter`.
-   - [ ] d) Clicking a filter button calls `filterTodos(<filter>)` and updates UI to reflect `show` flags.
-   - [ ] e) "Clear Completed" appears only when `hasCompleted()` is true; clicking calls `removeCompleted` and removes completed items.
+3. [x] Footer (`src/view/footer/footer.view.tsx`)
+   - [x] a) Not rendered when there are no todos (as controlled by `App`).
+   - [x] b) Shows "X items left" equal to `activeCounter()`.
+   - [x] c) Renders filter buttons (All, Active, Completed); selected button style matches `currentFilter`.
+   - [x] d) Clicking a filter button calls `filterTodos(<filter>)` and updates UI to reflect `show` flags.
+   - [x] e) "Clear Completed" appears only when `hasCompleted()` is true; clicking calls `removeCompleted` and removes completed items.
 
 4. [ ] App (`src/view/app/app.view.tsx`)
    - [ ] a) Always renders header and `EntryForm`.
