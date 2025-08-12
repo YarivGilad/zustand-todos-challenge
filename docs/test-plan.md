@@ -61,11 +61,11 @@
    - [x] d) Clicking a filter button calls `filterTodos(<filter>)` and updates UI to reflect `show` flags.
    - [x] e) "Clear Completed" appears only when `hasCompleted()` is true; clicking calls `removeCompleted` and removes completed items.
 
-4. [ ] App (`src/view/app/app.view.tsx`)
-   - [ ] a) Always renders header and `EntryForm`.
-   - [ ] b) With no todos, hides list and `Footer`.
-   - [ ] c) After adding a todo, renders list and `Footer`.
-   - [ ] d) Only todos with `show=true` are rendered (verify across filters).
+4. [x] App (`src/view/app/app.view.tsx`)
+   - [x] a) Always renders header and `EntryForm`.
+   - [x] b) With no todos, hides list and `Footer`.
+   - [x] c) After adding a todo, renders list and `Footer`.
+   - [x] d) Only todos with `show=true` are rendered (verify across filters).
 
 ### Test data patterns
 - Seed initial todos using `useStore.setState({ todos: [...] })` for component tests where specific completion states are needed.
