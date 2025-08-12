@@ -13,6 +13,7 @@ export function EntryForm() {
     if (inputElm.current) {
       addTodo(inputElm.current.value);
       inputElm.current.value = "";
+      setDisabled(true);
     }
   };
 

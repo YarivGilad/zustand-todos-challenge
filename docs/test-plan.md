@@ -44,7 +44,7 @@
 1. [x] EntryForm (`src/view/entry-form/entry-form.view.tsx`)
    - [x] a) Renders input and disabled "add" button by default.
    - [x] b) Typing non-empty text enables button; clearing text disables.
-   - [x] c) Submitting calls `addTodo` with current input value, clears input, and disables button again.
+   - [x] c) Submitting calls `addTodo` with current input value, clears input, and disables button again. (Fixed component to reset disabled state)
    - [x] d) Pressing Enter submits.
    - [x] e) Edge: prevents adding empty/whitespace-only titles (if policy adopted).
 
