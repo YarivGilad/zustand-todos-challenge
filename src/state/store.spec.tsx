@@ -1,0 +1,55 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { useStore } from './store';
+
+describe('Store: addTodo', () => {
+  beforeEach(() => {
+    // Reset store state
+    useStore.setState({ todos: [], currentFilter: 'All' });
+
+    // Ensure crypto.randomUUID is mocked deterministically
+    const currentCrypto: any = (globalThis as any).crypto ?? {};
+    if (typeof currentCrypto.randomUUID !== 'function') {
+      (globalThis as any).crypto = { ...currentCrypto, randomUUID: vi.fn() };
+    }
+    vi.spyOn((globalThis as any).crypto, 'randomUUID').mockReturnValue('mock-id-1');
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('adds a new todo with provided title, completed=false, show=true', () => {
+    const { addTodo } = useStore.getState();
+    addTodo('First task');
+
+    const { todos } = useStore.getState();
+    expect(todos).toHaveLength(1);
+    const last = todos[todos.length - 1];
+    expect(last).toMatchObject({
+      id: 'mock-id-1',
+      title: 'First task',
+      completed: false,
+      show: true,
+    });
+  });
+
+  it('generates an ID via crypto.randomUUID and appends the todo to the end', () => {
+    // Seed with one initial todo
+    useStore.setState({
+      todos: [
+        { id: 'seed-id', title: 'Seed', completed: false, show: true },
+      ],
+      currentFilter: 'All',
+    });
+
+    const { addTodo } = useStore.getState();
+    addTodo('Second task');
+
+    const { todos } = useStore.getState();
+    expect(todos.map(t => t.id)).toEqual(['seed-id', 'mock-id-1']);
+    const last = todos[todos.length - 1];
+    expect(last.title).toBe('Second task');
+  });
+});
+
+
