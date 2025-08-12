@@ -48,11 +48,11 @@
    - [x] d) Pressing Enter submits.
    - [x] e) Edge: prevents adding empty/whitespace-only titles (if policy adopted).
 
-2. [ ] TodoItem (`src/view/todo-item/todo-item.view.tsx`)
-   - [ ] a) Renders title and correct icon based on `completed`.
-   - [ ] b) Clicking the checkbox region calls `toggle(id)`.
-   - [ ] c) Remove icon is visible only on hover; clicking it calls `remove(id)`.
-   - [ ] d) Title style reflects `completed` state.
+2. [x] TodoItem (`src/view/todo-item/todo-item.view.tsx`)
+   - [x] a) Renders title and correct icon based on `completed`.
+   - [x] b) Clicking the checkbox region calls `toggle(id)`.
+   - [x] c) Remove icon is visible only on hover; clicking it calls `remove(id)`.
+   - [x] d) Title style reflects `completed` state.
 
 3. [ ] Footer (`src/view/footer/footer.view.tsx`)
    - [ ] a) Not rendered when there are no todos (as controlled by `App`).
